@@ -13,7 +13,7 @@ The journey desk uses published references, not a live timetable or fare feed. R
 
 ## Changes to the animation model
 
-- Green: January 2026 headways; full-length Sukhumvit trains use extension intervals. Additional core trains and late short workings are excluded. Silom full-route last departures remain 00:13 from National Stadium and 23:50 from Bang Wa; the 00:00 Bang Wa departure terminates at Krung Thon Buri.
+- Green: January 2026 headways; full-length Sukhumvit trains use extension intervals. Additional core trains and late short workings were excluded until 29 December 2026. Silom full-route last departures remain 00:13 from National Stadium and 23:50 from Bang Wa; the 00:00 Bang Wa departure terminates at Krung Thon Buri.
 - Gold: Krung Thon Buri 06:00–00:08; Khlong San 06:06–00:14. Updated weekday/weekend 8/10/15-minute interval bands. The last Khlong San departure for all Green Line connections is 23:31.
 - Blue weekdays: Lak Song 05:30–23:08; Tha Phra platforms 3–4 05:43–23:14. Purple weekdays: Khlong Bang Phai 05:30–22:56; Tao Poon 06:00–23:35.
 - Pink: first Min Buri terminal departure corrected to 05:27.
@@ -42,3 +42,32 @@ The application has **no live vehicle-position or delay feed**. Synchronizing an
 SRTET's current terminal tables were downloaded again on 22 September and the departures matched the embedded lists. A separate model discrepancy was corrected: Dark Red previously took approximately 22.12 minutes in both directions instead of the operator's approximate 23 minutes outbound and 24 minutes returning from Rangsit; Light Red took approximately 14.61 instead of 16 minutes. Motion timelines now reach the terminal at those published durations, preserving bounded speeds and station stops. Intermediate station timings remain estimates. Sources: https://www.srtet.co.th/th/fare-timetable , https://www.srtet.co.th/th/fare-timetable?s=12 , https://www.srtet.co.th/th/fare-timetable?s=0 .
 
 The UTC+7 calculation was checked across local midnight and weekend transitions. It reads the device clock; no independent server-time synchronization is claimed. The collapsed time-control button now retains “Not live”, and BTS station details link to https://www.bts.co.th/routemap.html . This is a correction to model timing and presentation, **not completion of live tracking**. A specific user-reported station/time discrepancy still requires the affected line, direction, station and observed time.
+
+## Running-time correction — 29 December 2026
+
+Reported problem: trains on the map drifted from the published timetable. The model used generic acceleration and dwell times for BTS, Yellow and Pink, so trains reached distant stations at the wrong minute.
+
+| Line | Before, end to end | Now | Source |
+|---|---|---|---|
+| Sukhumvit | 86.6 min both ways | 89.5 min to Kheha, 88 min to Khu Khot | Green Line PDF, 1 January 2026 |
+| Silom | 27.5 min | 26 min to Bang Wa, 27 min to National Stadium | Same |
+| Yellow | 44.5 min | 46 min | Yellow Line PDF |
+| Pink | 55.3 min | 60 min | Pink Line PDF, 1 September 2025 |
+
+- Station-to-station times are the median of the published first- and last-train columns. Minute rounding is spread between neighbouring stations, keeping the published total and a dwell of at least 20 seconds. The arrival at each terminal is not published; it mirrors the first interval in the opposite direction.
+- Every published station time is now matched within about 1.2 minutes, except on the last full-length BTS trains. Those wait longer around Siam and run up to 3.7 minutes later than the model.
+- Added: extra BTS trains between Mo Chit and Samrong (2:30 combined interval on weekdays 07:00–09:00 and 17:00–20:00; 4:30 on average at weekends 11:00–21:00), first trains that start partway along BTS, Yellow and Pink, and the late short runs to Samrong, Ha Yaek Lat Phrao and Krung Thon Buri.
+- Peak periods corrected: Blue 07:00–09:00 and 16:30–19:30; Purple 06:30–08:30 and 17:00–19:30 ([secondary source](https://www.thailandstarterkit.com/transportation/how-to-take-the-mrt-in-bangkok/), verified there in November 2026).
+- Airport Rail Link now uses the intervals in the Transport Ministry's [Namtang GTFS](https://namtang-api.otp.go.th/opendata), version 28 December 2026 (OTP, CC BY 4.0): weekdays 10 minutes at 06:30–09:30 and 16:30–20:30, 12 minutes in between, 15 minutes early and late; weekends 12 minutes, 15 early and late. No operator timetable was found.
+- The SRTET page, dated 29 December 2026, still shows about 23 minutes to Rangsit, 16 minutes to Taling Chan, and 05:00–00:00 service.
+- Fixed-date Thai holidays now use the holiday timetable.
+- New Year's Eve 2026: full-route trains run until 02:00 on Sukhumvit, Purple, Yellow, Pink and Red; 02:44 from National Stadium and 02:22 from Bang Wa; about 02:25 on Gold; 02:02 from Lak Song and 02:05 from Tha Phra on Blue, every 5 minutes from 23:00. Sources: [The Nation](https://www.nationthailand.com/news/general/40074922), [Thairath](https://www.thairath.co.th/news/local/bangkok/2980209), [PPTV](https://www.pptvhd36.com/wealth/economic/289375), [Krungthep Turakij for Red](https://www.bangkokbiznews.com/news/news-update/1265932). Only the Blue interval was announced. The journey planner still uses the normal holiday timetable that night. No Airport Rail Link announcement was found.
+
+### Search for exact departure times
+
+- **Namtang GTFS (government feed, 28 December 2026):** contains intervals, not individual departures, for all Bangkok urban rail, and marks every station time as approximate. It also conflicts with newer operator documents: Light Red every 30 minutes instead of 20, and 107 minutes end to end on Sukhumvit instead of about 89. It was therefore used only for the Airport Rail Link.
+- **Operator sites:** BTS, EBM, NBM and BEM publish first and last trains and intervals. SRTET alone publishes every departure.
+- **Live comparison, 29 December 2026, 07:13:** a [public BTS arrivals page](https://bangkoktransit.com/) showed gaps of 1.6 to 3.9 minutes between core Sukhumvit trains where the published interval is 2:30, and 1.9 to 6.8 minutes on Silom where it is 3:45. Some northbound trains ended at Kasetsart University, which the timetable does not mention. Real service does not follow the published interval exactly, so no fixed timetable can reproduce it.
+- The live feed behind that page comes from the BTS website through encrypted requests, with no published terms for reuse. It was viewed for comparison only and is not connected to this map.
+
+**Remaining limit:** outside the Red Lines, operators publish first and last trains plus an interval, not every departure. A train on the map can therefore differ from the real one by up to one interval even when service is on time.

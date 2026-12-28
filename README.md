@@ -30,9 +30,9 @@ The bottom dock opens Journey, Lines, Delays, Cameras, Fares, Map and Time. A so
 
 The model includes acceleration, cruising, braking, station dwell times, direction-specific departures where available, peak/off-peak intervals and trips continuing after midnight. BEM Blue and Purple travel times use differences between minute-rounded published last-train station times; missing terminal arrival intervals are approximated. BTS Gold uses the currently published 8/10/15-minute pattern (July 2023 edition). Other services combine published headways and representative running assumptions.
 
-The review on 18 September 2026 supersedes the older BTS PDFs linked by the English landing page: Green headways now use the January 2026 edition and Gold uses July 2023. Red terminal departures use explicit operator tables. BEM weekday terminals were rechecked on 18 September; weekend values retain the 6 September snapshot. Weekends are detected automatically, but Thai public holidays require manual selection. See the source review for unresolved coverage.
+The review on 18 September 2026 supersedes the older BTS PDFs linked by the English landing page: Green headways now use the January 2026 edition and Gold uses July 2023. Red terminal departures use explicit operator tables. BEM weekday terminals were rechecked on 18 September; weekend values retain the 6 September snapshot. Weekends and fixed-date Thai public holidays are detected automatically; lunar and specially declared holidays require manual selection. See the source review for unresolved coverage.
 
-Short workings, intermediate-origin first trains, depot movements, extra services, cross-line workings and real-time disruptions are not reproduced. Journey now offers estimated passenger routes; it is not an operational control system or a live departure service.
+BTS core trains between Mo Chit and Samrong, published first trains that start partway along BTS, Yellow and Pink, and late BTS short workings are included. Depot movements, unpublished extra services, special-day timetables, cross-line workings and real-time disruptions are not reproduced. Journey now offers estimated passenger routes; it is not an operational control system or a live departure service.
 
 ## Geographic detail
 
@@ -41,6 +41,8 @@ Short workings, intermediate-origin first trains, depot movements, extra service
 Elevated heights, tunnel depths, station structures, piers and vehicles are simplified. Vehicle sizes and lateral separation are exaggerated for visibility. Underground trains use a surface projection. Building heights can include estimates. Transfer links are approximate station-center connections, not measured walking paths. Night mode is a rendered theme, not nighttime photography. Google Earth was used for visual reference; its photogrammetric models were not copied.
 
 ## Verification
+
+Run `node tools/check-timetable.cjs` to compare the published page's train model with the operators' station times.
 
 69,113 sampled train states passed finite-position and speed-range checks in both directions. Stopped trains have zero speed; phase transitions preserve position. Geometry checks found no route gaps and a maximum 40.2 m separation between station centers and their track projections. This measures consistency between the included datasets, not survey accuracy. Overnight trips remain active after midnight and the modeled services finish by 02:00.
 
