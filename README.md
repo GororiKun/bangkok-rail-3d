@@ -1,6 +1,6 @@
 # Bangkok Rail Atlas
 
-Service notices were added on 7 September 2026. The map supports persistent affected-station warnings and source links, but a continuous operator disruption feed is not connected. The shipped collection reports unknown status. See [Service notice sources and limitations](SERVICE_ALERTS.md). Keep `service-alerts.json` next to the HTML when hosting it.
+Service notices were added on 7 September 2026. The map supports persistent affected-station warnings and source links, but a continuous operator disruption feed is not connected. The shipped collection reports unknown status. See [Service notice sources and limitations](SERVICE_ALERTS.md). Keep `service-alerts.json`, `city-detail-old.js` and `city-detail-center.js` next to the HTML when hosting it. Without the city files the map still works, but the detailed Old Town and Siam–Lumphini buildings do not appear.
 
 Open `index.html` in a modern browser. Internet access is required for background maps, roads, buildings and satellite imagery. Rail geometry and rendering libraries are embedded in the HTML.
 
@@ -19,6 +19,10 @@ Open `index.html` in a modern browser. Internet access is required for backgroun
 ## October 2026 explorer update
 
 The bottom dock opens Journey, Lines, Delays, Cameras, Fares, Map and Time. A source-attributed Sukhumvit street webcam plays on demand; service coverage clearly identifies unconnected live data. See [update and source review](UPDATE_2026-10-05.md).
+
+## December 2026 display and speed update
+
+Train icons now lie on the map plane, so they stay in line with the track at any tilt or rotation. The detailed city data loads on demand, which cuts the first page download from about 1.26 MB to 0.51 MB compressed. The map also redraws only as often as train movement is visible, draws station roofs in fewer steps, uses simpler tree shapes, and renders at up to 1.5x on high-density screens.
 
 ## Journey planning and travel-time colors
 
