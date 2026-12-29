@@ -20,6 +20,10 @@ Open `index.html` in a modern browser. Internet access is required for backgroun
 
 The bottom dock opens Journey, Lines, Delays, Cameras, Fares, Map and Time. A source-attributed Sukhumvit street webcam plays on demand; service coverage clearly identifies unconnected live data. See [update and source review](UPDATE_2026-10-05.md).
 
+## Publishing
+
+Netlify is linked to this repository. A push to `main` publishes the site at <https://bangkok-rail-3d.netlify.app/>. Run `node tools/check-timetable.cjs` before pushing.
+
 ## December 2026 display and speed update
 
 Train icons now lie on the map plane, so they stay in line with the track at any tilt or rotation. The detailed city data loads on demand, which cuts the first page download from about 1.26 MB to 0.51 MB compressed. The map also redraws only as often as train movement is visible, draws station roofs in fewer steps, uses simpler tree shapes, and renders at up to 1.5x on high-density screens.
